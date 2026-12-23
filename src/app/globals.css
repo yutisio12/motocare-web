@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: RGB channels so Tailwind opacity modifiers work. */
+:root {
+  --canvas: 244 244 242;
+  --surface: 255 255 255;
+  --ink: 22 24 29;
+  --muted: 98 103 114;
+  --line: 228 228 224;
+  --night: 22 24 29;
+  --accent: 255 106 26;
+  /* Darker orange for small text on light surfaces (contrast). */
+  --accent-strong: 180 67 6;
+  --safe: 21 128 61;
+  --warning: 180 83 9;
+  --overdue: 196 32 32;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-canvas font-sans text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .field { @apply mt-1 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base text-ink; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-night; }
+  .btn-secondary { @apply btn border border-line bg-surface text-ink; }
+  .btn-danger { @apply btn bg-overdue text-white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
